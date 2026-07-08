@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Nottingham | Systems Engineer</title>
+  <meta
+    name="description"
+    content="Kevin Nottingham - Systems Engineer with experience in Linux, Windows, VMware, home automation, AI, security/compliance, patch management, and homelab infrastructure."
+  />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f0f4f9;
+      --text: #1d2733;
+      --muted: #5c6b7a;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #dbe3ec;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+      --max: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #eef5ff 0%, transparent 30%),
+        radial-gradient(circle at top right, #f3f8ff 0%, transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 36px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(219, 227, 236, 0.9);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+      border: 4px solid #fff;
+      background: #e9eef5;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.02rem;
+      max-width: 70ch;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .social-link:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.08);
+      border-color: #bfd3ee;
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex: 0 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .stack-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .stack-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .stack-item span {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 26px;
+      padding: 10px;
+    }
+
+    .contact-line {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .two-col {
+      grid-column: span 6;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .photo {
+        max-width: 240px;
+      }
+
+      .socials {
+        justify-content: center;
+      }
+
+      .two-col {
+        grid-column: span 12;
+      }
+
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 18px 14px 40px;
+      }
+
+      .hero,
+      .card {
+        padding: 20px;
+      }
+
+      .social-link {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="photo-wrap">
+        <img
+          class="photo"
+          src="profile.jpg"
+          alt="Kevin Nottingham"
+        />
+      </div>
+
+      <div>
+        <div class="eyebrow">Systems Engineer</div>
+        <h1>Kevin Nottingham</h1>
+        <p class="subtitle">
+          Infrastructure, automation, virtualization, security, AI, and the endless noble battle against computer nonsense.
+        </p>
+        <p class="intro">
+          I’m a Florida-based systems engineer with over 25 years of experience across Linux and Windows environments,
+          enterprise IT operations, virtualization, patch management, security/compliance, and modern homelab infrastructure.
+          I enjoy building reliable systems, solving technical puzzles, and using automation and AI to make complex environments
+          more efficient, observable, and resilient.
+        </p>
+
+        <div class="socials">
+          <a class="social-link" href="https://www.linkedin.com/in/kevinnottingham" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.48 2.48 0 1 0 5 8.46 2.48 2.48 0 0 0 4.98 3.5ZM3 9h4v12H3Zm7 0h3.83v1.64h.05c.53-1 1.85-2.05 3.8-2.05 4.06 0 4.81 2.67 4.81 6.14V21h-4v-5.24c0-1.25-.02-2.86-1.74-2.86-1.74 0-2 1.36-2 2.77V21h-4Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a class="social-link" href="https://www.facebook.com/Mr.Kevin.Nottingham" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56H17V3.14c-.33-.04-1.45-.14-2.76-.14-2.73 0-4.6 1.67-4.6 4.73V9.6H6.8v3.2h2.84V21Z"/></svg>
+            <span>Facebook</span>
+          </a>
+
+          <a class="social-link" href="https://www.instagram.com/kevinnottingham" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2Zm10.25 1.65a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.2A2.8 2.8 0 1 0 12 14.8 2.8 2.8 0 0 0 12 9.2Z"/></svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card two-col">
+        <h2>Experience</h2>
+        <p>
+          My background includes Linux administration, Windows operating systems, VMware virtualization, patch management,
+          endpoint and server maintenance, monitoring, troubleshooting, and security/compliance work in enterprise environments.
+        </p>
+        <p>
+          I also have hands-on experience with home automation, self-hosted services, remote access architecture,
+          and practical AI workflows for research, automation, and assistant-style use cases.
+        </p>
+        <div class="chip-list">
+          <span class="chip">Linux / RHEL</span>
+          <span class="chip">Windows</span>
+          <span class="chip">VMware</span>
+          <span class="chip">Patch Management</span>
+          <span class="chip">Security & Compliance</span>
+          <span class="chip">Home Automation</span>
+          <span class="chip">AI Workflows</span>
+          <span class="chip">System Monitoring</span>
+        </div>
+      </article>
+
+      <article class="card two-col">
+        <h2>Interests</h2>
+        <p>
+          Beyond work, I’m into travel, great food, music, TV, and building practical projects that blend technology,
+          automation, and everyday life.
+        </p>
+        <p class="muted">
+          I like systems that are useful, elegant, and just a little bit over-engineered in the fun way.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Featured Project: Personal Homelab</h2>
+        <p>
+          My personal homelab is an evolving environment for experimenting with virtualization, Docker services,
+          secure remote access, monitoring, media infrastructure, automation, and self-hosted tools.
+          It gives me a place to test ideas, sharpen skills, and keep current with modern infrastructure practices
+          without turning my day job into a second day job wearing a fake nametag.
+        </p>
+        <p>
+          The lab supports media services, dashboards, alerting, network visibility, remote access, and service health monitoring.
+          It’s both a playground and a proving ground: part learning environment, part production-ish ecosystem.
+        </p>
+
+        <div class="stack-grid">
+          <div class="stack-item">
+            <strong>Virtualization & Core Systems</strong>
+            <span>VMware Workstation, Rocky Linux, Windows hosts, service separation, storage planning</span>
+          </div>
+          <div class="stack-item">
+            <strong>Containers & Apps</strong>
+            <span>Docker Compose, Plex ecosystem, media stack, utility services, dashboards</span>
+          </div>
+          <div class="stack-item">
+            <strong>Monitoring & Reliability</strong>
+            <span>Uptime Kuma, Netdata, health checks, service visibility, notifications, troubleshooting</span>
+          </div>
+          <div class="stack-item">
+            <strong>Remote Access & Security</strong>
+            <span>Tailscale, Cloudflare tunnel, access control, reduced exposure, layered monitoring</span>
+          </div>
+          <div class="stack-item">
+            <strong>Home Automation</strong>
+            <span>Home Assistant exploration, network/device visibility, automations, practical integrations</span>
+          </div>
+          <div class="stack-item">
+            <strong>AI Exploration</strong>
+            <span>Local assistant ideas, privacy-first workflows, automation, memory, voice, and self-hosted experiments</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card two-col">
+        <h2>Other Project</h2>
+        <p>
+          <strong>Dream Easy Getaways</strong> is a vacation rental venture focused on creating warm, comfortable,
+          home-away-from-home experiences for families and couples visiting the Orlando area.
+        </p>
+      </article>
+
+      <article class="card two-col">
+        <h2>Contact</h2>
+        <p>
+          The best way to reach me is by email:
+        </p>
+        <p class="contact-line">
+          <span id="email"></span>
+        </p>
+        <p class="muted">
+          This address is rendered with JavaScript to reduce simple bot scraping.
+        </p>
+      </article>
+    </section>
+
+    <div class="footer">
+      © <span id="year"></span> Kevin Nottingham
+    </div>
+  </main>
+
+  <script>
+    const user = "contact";
+    const domain = "kevinnottingham.com";
+    const email = user + "@" + domain;
+
+    document.getElementById("email").innerHTML =
+      '<a href="mailto:' + email + '">' + email + '</a>';
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
